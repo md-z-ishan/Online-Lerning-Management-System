@@ -1,0 +1,19 @@
+name: Configure LMS Q7 labels and milestones
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/setup-tracking.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  configure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create labels, milestones, and issue assignments
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/setup_tracking.py
